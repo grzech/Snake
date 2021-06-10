@@ -16,7 +16,7 @@ class ActionButton : public Widget
 public:
 	ActionButton(std::string name, void(*callback)(Widget*, void*) , void *callback_arg) : Widget(gtk_button_new_with_label(name.c_str() ) )
 	{
-		bind(EV_PRESS_BUTTON, callback, callback_arg);
+		bind(EVENTS::PRESS_BUTTON, callback, callback_arg);
 	};
 };
 

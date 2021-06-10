@@ -10,18 +10,20 @@
 
 #include "gui.hpp"
 #include <string>
+#include "display.hpp"
 
 class GameWindow : public Window
 {
 	static void startButtonCallback(Widget *button, void *label);
 public:
-	GameWindow(std::string name, Widget *board);
+	GameWindow(std::string name);
 	void updateScore(unsigned score){ this->score.setText(std::to_string(score) ); };
+	void setPlayerName(std::string name){ player.setText(name); };
 private:
 	NamedLabel player, score;
 	ActionButton start;
 	void setNewPlayer(void);
-	Widget *board;
+	Display *board;
 };
 
 #endif /* GAMEWINDOW_HPP_ */

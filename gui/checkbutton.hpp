@@ -18,7 +18,7 @@ public:
 	CheckButton(std::string label, void (*clbk_func)(Widget*, void*), void *arg)
 		:	Widget(gtk_check_button_new_with_label(label.c_str() ) )
 	{
-		bind(EV_PRESS_BUTTON, clbk_func, arg);
+		bind(EVENTS::PRESS_BUTTON, clbk_func, arg);
 	};
 	bool getStatus(void){ return static_cast<bool>(gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(getHandler() ) ) ); };
 	void setStatus(bool active){ gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(getHandler() ), static_cast<gboolean>(active) ); };

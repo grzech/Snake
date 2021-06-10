@@ -1,19 +1,48 @@
 /*
- * main.cpp
+ * snake.cpp
  *
- *  Created on: Jun 13, 2019
+ *  Created on: Aug 17, 2020
  *      Author: grzegorz
  */
-#include <iostream>
-#include "gamewindow.hpp"
-#include "gameboard.hpp"
-#include <string>
 
-int main(int argc, char *argv[])
+#include "snake.hpp"
+#include <iostream>
+#include <algorithm>
+
+Snake::Snake(size_t x, size_t y)
 {
-	gtk_init(&argc, &argv);
-	GameBoard board;
-	GameWindow snake_window("Snake", &board);
-	board.refresh();
-	snake_window.mainLoop();
+	body.push_front({x, y});
+}
+
+void Snake::move(size_t x, size_t y, bool grow)
+{
+	body.push_front({x, y});
+	if(!grow)
+	{
+		body.pop_back();
+	}
+}
+
+void Snake::print(GameBoard &b)
+{
+	b.putToken(BOARD_FIELDS::HEAD, body[0].second, body[0].first);
+	for(auto i=1u; i<body.size(); ++i)
+	{
+		b.putToken(BOARD_FIELDS::SEGMENT, body[i].second, body[i].first);
+	}
+}
+
+bool Snake::is_in_body(int x, int y)
+{
+	bool ret = false;
+
+	for(auto elem : body)
+	{
+		if(elem.first == x && elem.second == y)
+		{
+			ret = true;
+			break;
+		}
+	}
+	return ret;
 }

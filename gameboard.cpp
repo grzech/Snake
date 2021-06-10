@@ -8,11 +8,7 @@
 #include "gameboard.hpp"
 #include "iostream"
 
-std::map<BOARD_FIELDS, char> board_tokens = {
-		{BOARD_FIELDS::WALL, '#'}, {BOARD_FIELDS::EMPTY, ' '}, {BOARD_FIELDS::HEAD, '@'}, {BOARD_FIELDS::SEGMENT, 'o'}, {BOARD_FIELDS::FOOD, '*'}
-};
-
-GameBoard::GameBoard(void) : Label("Start Text", 9, "DejaVu Sans Mono")
+GameBoard::GameBoard(void)
 {
 	for(auto row=0u; row<BOARD_HEIGHT; ++row)
 	{
@@ -21,37 +17,45 @@ GameBoard::GameBoard(void) : Label("Start Text", 9, "DejaVu Sans Mono")
 			board[row][col] = BOARD_FIELDS::EMPTY;
 		}
 	}
-
-	board[BOARD_HEIGHT/2][BOARD_WIDTH/2] = BOARD_FIELDS::HEAD;
 }
 
-void GameBoard::refresh(void)
+GameBoard::GameBoard(GameBoard &source_board)
 {
-	setText(translateBoard() );
-}
-
-std::string GameBoard::translateLine(Line_t line)
-{
-	std::string edge(1, board_tokens[BOARD_FIELDS::WALL]);
-	std::string ret(edge);
-
-	for(auto field : line)
+	for(auto row=0u; row<BOARD_HEIGHT; ++row)
 	{
-		ret += board_tokens[field];
+		for(auto col=0u; col<BOARD_WIDTH; ++col)
+		{
+			board[row][col] = source_board.getToken(row, col);
+		}
+	}
+}
+
+bool GameBoard::putToken(BOARD_FIELDS token, size_t row, size_t col)
+{
+	bool ret = false;
+
+	if(row >= 0 && row < BOARD_HEIGHT &&
+	   col >= 0 && col < BOARD_WIDTH)
+	{
+		if(board[row][col] != BOARD_FIELDS::WALL)
+		{
+			board[row][col] = token;
+			ret = true;
+		}
 	}
 
-	return ret + edge + "\n";
+	return ret;
 }
 
-std::string GameBoard::translateBoard(void)
+bool GameBoard::removeToken(size_t row, size_t col)
 {
-	std::string vertical_line(BOARD_WIDTH+2, board_tokens[BOARD_FIELDS::WALL]);
-	std::string ret(vertical_line + "\n");
-
-	for(auto line : board)
+	bool ret = false;
+	if(row >= 0 && row < BOARD_HEIGHT &&
+	   col >= 0 && col < BOARD_WIDTH)
 	{
-		ret += translateLine(line);
+		board[row][col] = BOARD_FIELDS::EMPTY;
+		ret = true;
 	}
 
-	return ret + vertical_line;
+	return ret;
 }

@@ -6,21 +6,68 @@
  */
 
 #include "gamewindow.hpp"
+#include "game.hpp"
 
-void GameWindow::startButtonCallback(Widget *button, void *label)
+Game *game;
+DIRECTION current_direction = DIRECTION::None;
+
+gboolean keyboard_callback(GtkWidget *widget, GdkEventKey *key, gpointer data)
 {
-	NamedLabel *lbl = static_cast<NamedLabel*>(label);
-	std::string player_name;
-	PromptWindow player_prompt("Player name", "Please enter your name", "OK", &player_name);
-	lbl->setText(player_name);
+	static DIRECTION prev_dir = DIRECTION::None;
+
+	prev_dir = current_direction;
+	switch(key->keyval)
+	{
+		case GDK_KEY_Up:
+			if(prev_dir == DIRECTION::DOWN){
+				current_direction = prev_dir;
+			}else{
+				current_direction = DIRECTION::UP;
+			}
+			break;
+		case GDK_KEY_Down:
+			if(prev_dir == DIRECTION::UP){
+				current_direction = prev_dir;
+			}else{
+				current_direction = DIRECTION::DOWN;
+			}
+			break;
+		case GDK_KEY_Right:
+			if(prev_dir == DIRECTION::LEFT){
+				current_direction = prev_dir;
+			}else{
+				current_direction = DIRECTION::RIGHT;
+			}
+			break;
+		case GDK_KEY_Left:
+			if(prev_dir == DIRECTION::RIGHT){
+				current_direction = prev_dir;
+			}else{
+				current_direction = DIRECTION::LEFT;
+			}
+			break;
+		default:
+			break;
+	}
+	return true;
 }
 
-GameWindow::GameWindow(std::string name, Widget *game_board)
+void GameWindow::startButtonCallback(Widget *button, void *param)
+{
+	GameWindow *window = static_cast<GameWindow*>(param);
+	std::string player_name;
+	PromptWindow player_prompt("Player name", "Please enter your name", "OK", &player_name);
+	window->setPlayerName(player_name);
+	std::cout << "#######################################" << std::endl << "Create Snake" << std::endl;
+	game = new Game(window->board, &current_direction);
+}
+
+GameWindow::GameWindow(std::string name)
 				:	Window(name),
-					board(game_board),
 					player(NamedLabel("Player", "") ),
 					score(NamedLabel("Score", "0") ),
-					start(ActionButton("Start", &GameWindow::startButtonCallback, static_cast<void*>(&player) ) )
+					start(ActionButton("Start", &GameWindow::startButtonCallback, static_cast<void*>(this) ) ),
+					board(new(Display))
 {
 	setDimensionsHomogeneous(false, false);
 	addWidget(board, 0, 0, 24, 1);
@@ -30,5 +77,8 @@ GameWindow::GameWindow(std::string name, Widget *game_board)
 	player.setAlignment(WIDGET_LOCATION_TOP_CENTER);
 	addWidget(&score, 2, 1);
 	score.setAlignment(WIDGET_LOCATION_TOP_CENTER);
+
+	gtk_widget_add_events(getHandler(), GDK_KEY_PRESS_MASK);
+	g_signal_connect(G_OBJECT(getHandler()), "key_press_event", G_CALLBACK(keyboard_callback), static_cast<gpointer>(board) );
 	show();
 }

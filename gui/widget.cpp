@@ -12,7 +12,7 @@
 #include <utility>
 
 std::map<GtkWidget*, Widget*> callback_handlers;
-const std::map<Events_t, std::string> events =	{
+const std::map<EVENTS, std::string> events =	{
 												{EVENTS::CLOSE_WINDOW, "destroy"},
 												{EVENTS::PRESS_BUTTON, "clicked"},
 												{EVENTS::KEYBOARD_PRESS, "key_press_event"}
@@ -50,20 +50,7 @@ void event_callback(GtkWidget *handler)
 	widget->callback_function(widget, widget->callback_argument);
 }
 
-void event_callback(GtkWidget *handler, GdkEventKey *event, gpointer data)
-{
-	auto widget = callback_handlers[handler];
-
-	if(widget->callback_function == NULL)
-	{
-		std::cout << "ERROR: Callback function wasn't properly initialized" << std::endl;
-		return;
-	}
-
-	widget->callback_function(widget, widget->callback_argument);
-}
-
-void Widget::bind(Events_t event, Callback_Function_T callback, void *argument)
+void Widget::bind(EVENTS event, Callback_Function_T callback, void *argument)
 {
 	callback_function = callback;
 	callback_argument = argument;

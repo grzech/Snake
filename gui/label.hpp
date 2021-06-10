@@ -36,7 +36,4 @@ private:
 	size_t font_size;
 };
 
-
-
-
 #endif /* GUI_LABEL_HPP_ */

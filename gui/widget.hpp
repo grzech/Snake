@@ -20,7 +20,7 @@ enum class EVENTS
 	CLOSE_WINDOW,
 	PRESS_BUTTON,
 	KEYBOARD_PRESS
-} Events_t;
+};
 
 typedef enum
 {
@@ -46,7 +46,7 @@ class Widget
 {
 public:
 	Widget(GtkWidget *widget) : handler(widget) {};
-	void bind(Events_t event, Callback_Function_T callback, void *argument);
+	void bind(EVENTS event, Callback_Function_T callback, void *argument);
 	void addWidget(Widget *widget, size_t row=0, size_t col=0, size_t row_span=1, size_t col_span=1);
 	void setAlignment(Positions_t pos);
 protected:
