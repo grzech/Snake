@@ -12,8 +12,6 @@
 int main(int argc, char *argv[])
 {
 	gtk_init(&argc, &argv);
-	Display disp;
 	GameWindow snake_window("Snake");
-	//board.refresh();
 	snake_window.mainLoop();
 }

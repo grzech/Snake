@@ -13,7 +13,7 @@ std::map<BOARD_FIELDS, char> board_tokens = {
 		{BOARD_FIELDS::SEGMENT, 'o'}, {BOARD_FIELDS::FOOD, '*'}
 };
 
-Display::Display() : Label("", 9, "DejaVu Sans Mono") {};
+Display::Display() : Label("", 14, "DejaVu Sans Mono") {};
 
 std::string Display::translateLine(Line_t *line)
 {

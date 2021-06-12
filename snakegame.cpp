@@ -14,6 +14,7 @@ Snake::Snake(GameBoard *b, DIRECTION *dir) : Game(), board(b), direction(dir){};
 void Snake::start(void)
 {
 	std::cout << "Game has been started" << std::endl;
+	*dir = DIRECTION::None;
 }
 
 bool Snake::play(void)

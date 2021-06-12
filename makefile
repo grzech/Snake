@@ -13,3 +13,5 @@ src += snake.cpp
 all: $(src)
 	g++ -o snake $(src) $(inc) `pkg-config --libs --cflags gtk+-3.0`
 	./snake
+clean:
+	rm snake

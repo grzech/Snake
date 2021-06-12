@@ -16,7 +16,7 @@
 class Game
 {
 public:
-	Game(Display *disp, DIRECTION *dir);
+	Game(Display *disp, DIRECTION *dir, NamedLabel *score_widget);
 	~Game();
 protected:
 	void start(void);
@@ -31,6 +31,11 @@ private:
 	bool move(DIRECTION dir);
 	Snake snake;
 	void printSnake(GameBoard& b);
+	int64_t period;
+	uint16_t food_gathered;
+	uint16_t score;
+	uint8_t level;
+	NamedLabel *score_display;
 };
 
 
