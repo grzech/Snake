@@ -57,6 +57,10 @@ void GameWindow::startButtonCallback(Widget *button, void *param)
 	GameWindow *window = static_cast<GameWindow*>(param);
 	std::string player_name;
 	PromptWindow player_prompt("Player name", "Please enter your name", "OK", &player_name);
+	if(player_name == "Aida")
+	{
+		player_name = "Mój ukochany Aidziaczek";
+	}
 	window->setPlayerName(player_name);
 	std::cout << "#######################################" << std::endl << "Create Snake" << std::endl;
 	game = new Game(window->board, &current_direction, &window->score);
