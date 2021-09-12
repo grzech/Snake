@@ -1,10 +1,11 @@
 inc = -I.
 inc += -I../cpp_gui/
+inc += -I../cpp_gui/inc
 
 src = main.cpp
-src += ../cpp_gui/widget.cpp
+src += ../cpp_gui/src/widget.cpp
 src += gamewindow.cpp
-src += ../cpp_gui/promptwindow.cpp
+src += ../cpp_gui/src/promptwindow.cpp
 src += gameboard.cpp
 src += game.cpp
 src += display.cpp
