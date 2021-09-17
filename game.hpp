@@ -16,7 +16,7 @@
 class Game
 {
 public:
-	Game(Display *disp, DIRECTION *dir, NamedLabel *score_widget);
+	Game(Display *disp, DIRECTION *dir, void (update_score)(int));
 	~Game();
 protected:
 	void start(void);
@@ -35,7 +35,7 @@ private:
 	uint16_t food_gathered;
 	uint16_t score;
 	uint8_t level;
-	NamedLabel *score_display;
+	void (*update_score)(int);
 };
 
 

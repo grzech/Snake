@@ -34,8 +34,8 @@ bool GameBoard::putToken(BOARD_FIELDS token, size_t row, size_t col)
 {
 	bool ret = false;
 
-	if(row >= 0 && row < BOARD_HEIGHT-1 &&
-	   col >= 0 && col < BOARD_WIDTH-1)
+	if(row >= 0 && row < BOARD_HEIGHT &&
+	   col >= 0 && col < BOARD_WIDTH)
 	{
 		if(board[row][col] != BOARD_FIELDS::WALL)
 		{

@@ -8,9 +8,10 @@
 #include <game.hpp>
 #include <iostream>
 #include <cstdlib>
+
 #define SPEED_UP 75
 
-Game::Game(Display *disp, DIRECTION *dir, NamedLabel *score_widget) :
+Game::Game(Display *disp, DIRECTION *dir, void (*update_score)(int)) :
 		   board(),
 		   display(disp),
 		   direction(dir),
@@ -19,7 +20,7 @@ Game::Game(Display *disp, DIRECTION *dir, NamedLabel *score_widget) :
 		   food_gathered(0),
 		   score(0),
 		   level(1),
-		   score_display(score_widget)
+		   update_score(update_score)
 {
 	run_thread = std::thread(Game::run, this);
 }
@@ -93,8 +94,8 @@ bool Game::move(DIRECTION dir)
 			break;
 	}
 
-	if(new_x > BOARD_WIDTH  || new_x < 0 ||
-	   new_y > BOARD_HEIGHT || new_y < 0 ||
+	if(new_x >= BOARD_WIDTH  || new_x < 0 ||
+	   new_y >= BOARD_HEIGHT || new_y < 0 ||
 	   (snake.is_in_body(new_x, new_y)) && dir != DIRECTION::None)
 
 	{
@@ -125,7 +126,7 @@ bool Game::move(DIRECTION dir)
 					}
 				}
 				score += level;
-				score_display->setText(std::to_string(score));
+				update_score(score);
 
 			}
 

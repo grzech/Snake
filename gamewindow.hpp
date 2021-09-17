@@ -11,19 +11,25 @@
 #include "gui.hpp"
 #include <string>
 #include "display.hpp"
+#include "highscore.hpp"
 
 class GameWindow : public Window
 {
-	static void startButtonCallback(Widget *button, void *label);
 public:
 	GameWindow(std::string name);
-	void updateScore(unsigned score){ this->score.setText(std::to_string(score) ); };
 	void setPlayerName(std::string name){ player.setText(name); };
 private:
+	static void startButtonCallback(Widget *button, void *label);
+	static void updateScore(int score);
+	static GameWindow *static_this;
+
+	void displayScore(void) { score.setText(highscore.print(true)); };
+	void setNewPlayer(void);
+
 	NamedLabel player, score;
 	ActionButton start;
-	void setNewPlayer(void);
 	Display *board;
+	HighScoreList highscore;
 };
 
 #endif /* GAMEWINDOW_HPP_ */
