@@ -3,17 +3,19 @@
 	"tasks": [
 		{
 			"type": "cppbuild",
-			"label": "make",
+			"label": "build",
 			"command": "make",
-			"args": [
-			],
+			"args": [],
 			"options": {
 				"cwd": "${fileDirname}"
 			},
 			"problemMatcher": [
 				"$gcc"
 			],
-			"group": "build",
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
 			"detail": "compiler: /bin/cpp"
 		}
 	]
