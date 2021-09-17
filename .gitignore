@@ -4,3 +4,4 @@ Release/*
 .project
 snake
 /Release/
+.files/.score/.highscores
