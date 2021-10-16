@@ -1,17 +1,13 @@
-inc = -I.
-inc += -I../cpp_gui/
-inc += -I../cpp_gui/inc
+GUI_LIB = ../cpp_gui/src
+mkfile_path = $(abspath $(lastword $(MAKEFILE_LIST)))
+current_dir = $(dir $(mkfile_path))
+inc = -I$(current_dir)/inc
+inc += -I$(current_dir)/../cpp_gui
+inc += -I$(current_dir)/../cpp_gui/inc
 
-src = main.cpp
-src += ../cpp_gui/src/widget.cpp
-src += gamewindow.cpp
-src += ../cpp_gui/src/promptwindow.cpp
-src += gameboard.cpp
-src += game.cpp
-src += display.cpp
-src += snake.cpp
-src += score.cpp
-src += highscore.cpp
+src = $(wildcard $(current_dir)/src/*.cpp)
+src += $(current_dir)/$(GUI_LIB)/widget.cpp
+src += $(current_dir)/$(GUI_LIB)/promptwindow.cpp
 
 all: $(src)
 	g++ -o snake $(src) $(inc) `pkg-config --libs --cflags gtk+-3.0`

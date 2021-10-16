@@ -8,7 +8,7 @@
 #include "gamewindow.hpp"
 #include "game.hpp"
 
-#define HISCORE_FILE "./.files/.score/.highscores"
+#define HISCORE_FILE "/home/grzegorz/Workspace/snake/.files/.score/.highscores"
 
 Game *game;
 DIRECTION current_direction = DIRECTION::None;
