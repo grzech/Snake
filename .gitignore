@@ -5,3 +5,5 @@ Release/*
 snake
 /Release/
 .files/.score/.highscores
+test/test
+.vscode/settings.json

@@ -23,7 +23,6 @@ HighScoreList::~HighScoreList()
 {
     std::fstream f;
     size_t i;
-
     f.open(path, std::ios::out);
     f << print();
     f.close();    
@@ -33,7 +32,7 @@ std::string HighScoreList::print(bool bold)
 {
     std::string ret("");
 
-    for(auto i=0U; i<=SCORE_LIST_LEN; ++i)
+    for(auto i=0U; i<SCORE_LIST_LEN; ++i)
     {
         if(i == current && bold)
         {
