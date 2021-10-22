@@ -23,6 +23,7 @@ all: $(src)
 	./snake
 clean:
 	rm snake
+	rm $(test_target)
 	rm -r $(coverage_dir)
 unittests:
 	g++ -o $(test_target) $(tst_src) $(files_under_test) $(inc) $(gcov_flags) $(gtest_flags)
