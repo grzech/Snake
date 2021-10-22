@@ -12,12 +12,23 @@ src += $(current_dir)/$(GUI_LIB)/promptwindow.cpp
 tst_src = $(wildcard $(current_dir)/test/*.cpp)
 files_under_test = $(current_dir)/src/score.cpp
 files_under_test += $(current_dir)/src/highscore.cpp
+gcov_flags = -fprofile-arcs -ftest-coverage
+gtest_flags = -lgtest -lpthread
+test_dir = $(current_dir)/test
+test_target = $(test_dir)/test
+coverage_dir = $(test_dir)/coverage
 
 all: $(src)
 	g++ -o snake $(src) $(inc) `pkg-config --libs --cflags gtk+-3.0`
 	./snake
 clean:
 	rm snake
+	rm -r $(coverage_dir)
 unittests:
-	g++ -o $(current_dir)/test/test $(tst_src) $(files_under_test) $(inc) -lgtest -lpthread
-	test/test
+	g++ -o $(test_target) $(tst_src) $(files_under_test) $(inc) $(gcov_flags) $(gtest_flags)
+	$(test_target)
+	gcov $(test_target)
+	mkdir $(coverage_dir)
+	lcov --capture --directory . --output-file snake_test_coverage.info
+	genhtml snake_test_coverage.info --output-directory $(coverage_dir)
+	rm *.gcno *.gcda *.info
