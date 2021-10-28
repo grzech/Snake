@@ -3,6 +3,7 @@
 
 #include <string>
 #include "score.hpp"
+#include <array>
 
 #define SCORE_LIST_LEN 10
 
@@ -16,7 +17,7 @@ class HighScoreList
         void add(std::string name);
     private:
         std::string path;
-        Score list[SCORE_LIST_LEN+1];
+        std::array<Score, SCORE_LIST_LEN+1> list;
         size_t current;
         void sort(void);
         void moveUp(void);
