@@ -22,9 +22,9 @@ all: $(src)
 	g++ -o $(current_dir)/snake $(src) $(inc) `pkg-config --libs --cflags gtk+-3.0`
 	$(current_dir)/snake
 clean:
-	rm snake
-	rm $(test_target)
-	rm -r $(coverage_dir)
+	rm -f snake
+	rm -f $(test_target)
+	rm -f -r $(coverage_dir)
 unittests:
 	g++ -o $(test_target) $(files_under_test) $(gcov_flags) $(tst_src) $(inc) $(gtest_flags)
 	$(test_target)
