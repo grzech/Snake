@@ -19,16 +19,16 @@ test_target = $(test_dir)/test
 coverage_dir = $(test_dir)/coverage
 
 all: $(src)
-	g++ -o snake $(src) $(inc) `pkg-config --libs --cflags gtk+-3.0`
-	./snake
+	g++ -o $(current_dir)/snake $(src) $(inc) `pkg-config --libs --cflags gtk+-3.0`
+	$(current_dir)/snake
 clean:
 	rm snake
 	rm $(test_target)
 	rm -r $(coverage_dir)
 unittests:
-	g++ -o $(test_target) $(tst_src) $(files_under_test) $(inc) $(gcov_flags) $(gtest_flags)
+	g++ -o $(test_target) $(files_under_test) $(gcov_flags) $(tst_src) $(inc) $(gtest_flags)
 	$(test_target)
-	gcov $(test_target)
+	gcov $(tst_src)
 	mkdir $(coverage_dir)
 	lcov --capture --directory . --output-file snake_test_coverage.info
 	genhtml snake_test_coverage.info --output-directory $(coverage_dir)

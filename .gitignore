@@ -7,3 +7,4 @@ snake
 .files/.score/.highscores
 test/test
 .vscode/settings.json
+test/coverage/*

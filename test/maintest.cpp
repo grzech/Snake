@@ -309,6 +309,54 @@ TEST(HIGHSCORE, using_add_multiple_times_adds_multiple_new_inputs_on_list)
     std::remove(f_name.c_str());
 }
 
+TEST(HIGHSCORE, when_bool_flag_is_true_then_current_score_should_be_bolded)
+{
+    std::string f_name("test_file.txt");
+    std::fstream f;
+    
+    f.open(f_name, std::ios::out);
+    f <<    "AAA" DELIMETER "10\n" \
+            "BBB" DELIMETER "8\n" \
+            "CCC" DELIMETER "8\n" \
+            "DDD" DELIMETER "8\n" \
+            "EEE" DELIMETER "8\n" \
+            "FFF" DELIMETER "5\n" \
+            "GGG" DELIMETER "3\n" \
+            "HHH" DELIMETER "3\n" \
+            "III" DELIMETER "2\n" \
+            "JJJ" DELIMETER "1\n";
+    f.close();
+
+    HighScoreList *lst = new HighScoreList(f_name);
+    lst->add("Test");
+    lst->updateScore(7);
+
+    ASSERT_EQ(lst->print(), "AAA" DELIMETER "10\n" \
+                            "BBB" DELIMETER "8\n" \
+                            "CCC" DELIMETER "8\n" \
+                            "DDD" DELIMETER "8\n" \
+                            "EEE" DELIMETER "8\n" \
+                            "Test" DELIMETER "7\n" \
+                            "FFF" DELIMETER "5\n" \
+                            "GGG" DELIMETER "3\n" \
+                            "HHH" DELIMETER "3\n" \
+                            "III" DELIMETER "2\n");
+
+    ASSERT_EQ(lst->print(true), "AAA" DELIMETER "10\n" \
+                            "BBB" DELIMETER "8\n" \
+                            "CCC" DELIMETER "8\n" \
+                            "DDD" DELIMETER "8\n" \
+                            "EEE" DELIMETER "8\n" \
+                            "<b>Test" DELIMETER "7</b>\n" \
+                            "FFF" DELIMETER "5\n" \
+                            "GGG" DELIMETER "3\n" \
+                            "HHH" DELIMETER "3\n" \
+                            "III" DELIMETER "2\n");
+
+    delete lst;
+    std::remove(f_name.c_str());
+}
+
 int main(int argc, char *argv[]) {
     ::testing::InitGoogleTest(&argc, argv);
     return RUN_ALL_TESTS();
